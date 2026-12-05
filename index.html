@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة حفل عيد ميلاد وئام الـ 20 | Ouiam's 20th Birthday</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Luxury Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --obsidian: #050508;
+      --velvet-indigo: #0d0c1d;
+      --champagne: #f5d78e;
+      --gold-24k: #d4af37;
+      --rose-gold: #e0a99a;
+      --pearl: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(ellipse at top, #151230 0%, #090814 48%, #040407 100%);
+      color: var(--pearl);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-calligraphy { font-family: 'Aref Ruqaa', serif; }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-royal-en { font-family: 'Cinzel Decorative', serif; }
+    .font-script-en { font-family: 'Great Vibes', cursive; }
+
+    /* Shimmering 24K Gold Foil Text */
+    .gold-foil {
+      background: linear-gradient(120deg, #a67c00 0%, #f5d78e 22%, #d4af37 45%, #fff6d6 65%, #b8860b 85%, #f5d78e 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: foilShine 4.5s linear infinite;
+    }
+
+    .rose-gold-text {
+      background: linear-gradient(120deg, #c98a7b 0%, #f7d1c6 45%, #e0a99a 75%, #b57263 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes foilShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    /* Ultra-Luxury Glass & Velvet Card */
+    .royal-card {
+      background: linear-gradient(165deg, rgba(18, 16, 38, 0.92) 0%, rgba(7, 7, 13, 0.97) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.92),
+        0 0 45px rgba(212, 175, 55, 0.14),
+        inset 0 0 35px rgba(212, 175, 55, 0.06);
+      backdrop-filter: blur(18px);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(245, 215, 142, 0.16) 0%, transparent 58%);
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .royal-card:hover .card-glare { opacity: 1; }
+
+    /* Filigree Inner Border */
+    .filigree-box {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      position: relative;
+    }
+
+    /* 3D Royal Velvet Envelope Intro */
+    #envelope-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at center, #14112b 0%, #050508 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+    }
+
+    #envelope-stage.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .velvet-envelope {
+      width: min(92vw, 440px);
+      height: 290px;
+      background: linear-gradient(145deg, #131129 0%, #07070d 100%);
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      border-radius: 22px;
+      position: relative;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.95), 0 0 50px rgba(212, 175, 55, 0.22);
+      overflow: hidden;
+      cursor: pointer;
+      perspective: 1200px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .velvet-envelope:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #1d1a3d 0%, #0e0c21 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 2px solid var(--gold-24k);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+    }
+
+    .velvet-envelope.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Embossed 3D Wax Seal */
+    .royal-wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #fff3c4 0%, #f5d78e 25%, #d4af37 58%, #7d5b0c 92%, #4a3504 100%);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.85),
+        inset 0 2px 6px rgba(255, 255, 255, 0.8),
+        inset 0 -5px 10px rgba(61, 42, 3, 0.85);
+      border: 3px double #fff8dc;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: sealGlow 2.4s infinite ease-in-out;
+      transition: transform 0.55s ease, opacity 0.45s ease;
+    }
+
+    .velvet-envelope.opening .royal-wax-seal {
+      transform: translate(-50%, -50%) scale(1.5) rotate(25deg);
+      opacity: 0;
+    }
+
+    @keyframes sealGlow {
+      0%, 100% { box-shadow: 0 12px 28px rgba(0,0,0,0.85), 0 0 0 0 rgba(212, 175, 55, 0.65); }
+      50% { box-shadow: 0 12px 32px rgba(0,0,0,0.9), 0 0 0 18px rgba(212, 175, 55, 0); }
+    }
+
+    /* Gold Luxury Buttons */
+    .btn-royal-gold {
+      background: linear-gradient(135deg, #b8860b 0%, #f5d78e 48%, #d4af37 75%, #9e7308 100%);
+      color: #050508;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-royal-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.55);
+    }
+    .btn-royal-gold:active { transform: scale(0.97); }
+
+    /* Interactive 3D Birthday Cake & Candles */
+    .candle-flame {
+      width: 14px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #ffffff 0%, #fff099 35%, #ff9900 75%, transparent 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 18px #ffae00, 0 0 35px #f5d78e;
+      animation: flicker 0.16s infinite alternate ease-in-out;
+      transform-origin: bottom center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .candle-flame.extinguished {
+      opacity: 0;
+      transform: scale(0.1) translateY(8px);
+      pointer-events: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      100% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+    }
+
+    .smoke-wisp {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      width: 6px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.45);
+      filter: blur(4px);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke-wisp.rising {
+      animation: riseSmoke 1.8s ease-out forwards;
+    }
+
+    @keyframes riseSmoke {
+      0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-30%, -38px) scale(2.4); }
+    }
+
+    /* Music Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      background: var(--champagne);
+      border-radius: 99px;
+      animation: eqBounce 0.7s infinite ease-in-out alternate;
+    }
+    .eq-paused .eq-bar { animation-play-state: paused; height: 4px !important; }
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+
+    /* Gold Divider */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+    }
+
+    /* Reveal Stagger Animation */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stagger-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* VIP Ticket Hologram Strip */
+    .vip-holo-strip {
+      background: linear-gradient(180deg, #b8860b, #f5d78e, #e0a99a, #d4af37);
+    }
+
+    #qrcode img, #qrcode canvas, #vip-qrcode img, #vip-qrcode canvas {
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-300 selection:text-black">
+
+  <!-- Multi-Layer HTML5 Canvas Engines -->
+  <canvas id="stardust-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <canvas id="fireworks-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Floating Luxury Controls (Music Box & Fireworks Trigger) -->
+  <div class="fixed top-4 left-4 z-40 flex items-center gap-2.5">
+    <button id="music-toggle-btn" aria-label="تشغيل أو إيقاف الموسيقى الملكية" class="h-11 px-3.5 rounded-full bg-[#0d0c1d]/85 border border-amber-400/45 text-amber-200 flex items-center gap-2 shadow-xl backdrop-blur-md hover:border-amber-300 transition">
+      <div id="eq-bars" class="flex items-end gap-0.5 h-4 eq-paused">
+        <span class="eq-bar" style="animation-delay: 0s"></span>
+        <span class="eq-bar" style="animation-delay: 0.2s"></span>
+        <span class="eq-bar" style="animation-delay: 0.4s"></span>
+        <span class="eq-bar" style="animation-delay: 0.1s"></span>
+      </div>
+      <span id="music-label" class="text-xs font-bold hidden sm:inline">الموسيقى</span>
+    </button>
+
+    <button id="sky-fireworks-btn" aria-label="إطلاق ألعاب نارية ذهبية" class="w-11 h-11 rounded-full bg-[#0d0c1d]/85 border border-amber-400/45 text-amber-300 flex items-center justify-center shadow-xl backdrop-blur-md hover:border-amber-300 transition" title="ألعاب نارية ذهبية">
+      <i class="fa-solid fa-sparkles"></i>
+      <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification (Zero alert() policy) -->
+  <div id="luxury-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-[#0d0c1d]/95 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i class="fa-solid fa-crown text-amber-400"></i>
+    <span id="toast-message">تم نسخ رابط الموقع بنجاح</span>
+  </div>
+
+  <!-- ==================== 1. 3D VELVET ENVELOPE INTRO ==================== -->
+  <div id="envelope-stage">
+    <div class="text-center mb-8 px-4">
+      <p class="font-royal-en text-xs sm:text-sm tracking-[0.35em] text-amber-300/80 uppercase mb-2">
+        Special Birthday Invitation
+      </p>
+      <h2 class="font-amiri text-2xl sm:text-4xl text-white">
+        دعوة حفل عيد ميلاد <span class="gold-foil font-bold">وئام</span>
+      </h2>
+    </div>
+
+    <div id="velvet-envelope" class="velvet-envelope" role="button" tabindex="0" aria-label="اكسر الختم لفتح الدعوة">
+      <div class="envelope-flap"></div>
+
+      <!-- Inner Ornamental Frame -->
+      <div class="absolute inset-3.5 border border-amber-400/25 rounded-2xl pointer-events-none"></div>
+      <div class="absolute inset-5 border border-amber-400/15 rounded-xl pointer-events-none"></div>
+
+      <!-- Embossed 24K Gold Wax Seal -->
+      <div class="royal-wax-seal" dir="ltr">
+        <span class="font-royal-en text-[#050508] font-black text-2xl leading-none">W</span>
+        <span class="text-[10px] font-black text-[#050508] tracking-widest mt-0.5" style="direction: ltr; unicode-bidi: isolate;">20 • VIP</span>
+      </div>
+
+      <div class="absolute bottom-5 inset-x-0 text-center z-10 px-4">
+        <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-[#050508]/80 border border-amber-400/45 text-amber-200 text-xs sm:text-sm font-bold shadow-lg">
+          <i class="fa-solid fa-fingerprint text-amber-400"></i>
+          <span>اضغط لكسر الختم وفتح البطاقة</span>
+        </span>
+      </div>
+    </div>
+
+    <p class="mt-7 font-royal-en text-[11px] tracking-[0.3em] text-amber-200/50 uppercase" dir="ltr">
+      OUIAM • 06 DECEMBER 2026 • COF
+    </p>
+  </div>
+
+  <!-- ==================== 2. MAIN BIRTHDAY INVITATION EXPERIENCE ==================== -->
+  <main class="relative z-10 max-w-2xl mx-auto py-10 px-4 sm:px-6 space-y-8">
+
+    <!-- PRIMARY 3D TILT INVITATION CARD -->
+    <section id="royal-tilt-card" class="royal-card rounded-[2rem] p-4 sm:p-7">
+      <div class="card-glare"></div>
+
+      <div class="filigree-box rounded-[1.5rem] p-5 sm:p-9 text-center">
+        <!-- SVG Filigree Corners -->
+        <svg class="w-10 h-10 absolute top-2 right-2 text-amber-400/60" viewBox="0 0 40 40" fill="none">
+          <path d="M38 2H12C6.477 2 2 6.477 2 12V38" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+        </svg>
+        <svg class="w-10 h-10 absolute top-2 left-2 text-amber-400/60 -scale-x-100" viewBox="0 0 40 40" fill="none">
+          <path d="M38 2H12C6.477 2 2 6.477 2 12V38" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+        </svg>
+        <svg class="w-10 h-10 absolute bottom-2 right-2 text-amber-400/60 -scale-y-100" viewBox="0 0 40 40" fill="none">
+          <path d="M38 2H12C6.477 2 2 6.477 2 12V38" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+        </svg>
+        <svg class="w-10 h-10 absolute bottom-2 left-2 text-amber-400/60 scale-[-1]" viewBox="0 0 40 40" fill="none">
+          <path d="M38 2H12C6.477 2 2 6.477 2 12V38" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+        </svg>
+
+        <!-- Royal Crown SVG -->
+        <div class="stagger-item flex justify-center mb-3" style="transition-delay: 0.1s;">
+          <svg class="w-20 h-14 drop-shadow-[0_6px_16px_rgba(212,175,55,0.5)]" viewBox="0 0 120 80" fill="none">
+            <defs>
+              <linearGradient id="royalCrownGrad" x1="0" y1="0" x2="120" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a67c00"/>
+                <stop offset="35%" stop-color="#fff3c4"/>
+                <stop offset="70%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8a6213"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 62L8 22L36 42L60 10L84 42L112 22L104 62H16Z" fill="url(#royalCrownGrad)" stroke="#fff8dc" stroke-width="1.4"/>
+            <rect x="16" y="65" width="88" height="6" rx="3" fill="url(#royalCrownGrad)"/>
+            <circle cx="60" cy="7" r="4.5" fill="#fff8dc"/>
+            <circle cx="8" cy="19" r="3.5" fill="#fff8dc"/>
+            <circle cx="112" cy="19" r="3.5" fill="#fff8dc"/>
+            <circle cx="60" cy="46" r="5" fill="#0d0c1d" stroke="#f5d78e" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <p class="stagger-item text-amber-300/90 text-xs sm:text-sm tracking-[0.22em] font-semibold mb-1" style="transition-delay: 0.18s;">
+          بكل حب وسرور نتشرف بدعوتكم لحضور
+        </p>
+        <h2 class="stagger-item font-amiri text-xl sm:text-2xl text-amber-100/90" style="transition-delay: 0.24s;">
+          حفل عيد ميلاد الجميلة
+        </h2>
+
+        <!-- Celebrant Name -->
+        <div class="stagger-item my-3" style="transition-delay: 0.32s;">
+          <h1 class="font-calligraphy text-7xl sm:text-8xl gold-foil py-2 leading-tight drop-shadow-[0_8px_24px_rgba(212,175,55,0.35)]">
+            وئام
+          </h1>
+          <p class="font-royal-en text-xl sm:text-2xl tracking-[0.42em] rose-gold-text uppercase font-black mt-1" dir="ltr">
+            O U I A M
+          </p>
+        </div>
+
+        <!-- 20th Birthday Milestone (Explicitly upright LTR) -->
+        <div class="stagger-item my-5 flex items-center justify-center gap-3" style="transition-delay: 0.4s;">
+          <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-amber-400 to-transparent"></span>
+          <div class="px-6 py-2 rounded-full border border-amber-400/55 bg-amber-400/10 shadow-[0_0_25px_rgba(212,175,55,0.18)] flex items-center gap-2">
+            <span class="font-amiri text-xl sm:text-2xl font-bold gold-foil">تتم عامها الـ</span>
+            <span class="font-royal-en text-2xl sm:text-3xl font-black gold-foil" dir="ltr" style="unicode-bidi: isolate;">20</span>
+          </div>
+          <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-amber-400 to-transparent"></span>
+        </div>
+
+        <p class="stagger-item font-amiri text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-md mx-auto mb-6" style="transition-delay: 0.46s;">
+          عشرون ربيعاً من الأناقة والضياء.. تكتمل فرحتنا بحضوركم الرفيع ومشاركتنا سهرة استثنائية تبقى في الذاكرة.
+        </p>
+
+        <div class="gold-line my-6"></div>
+
+        <!-- Date & Time Cards -->
+        <div class="stagger-item grid grid-cols-2 gap-3 sm:gap-5 my-6" style="transition-delay: 0.52s;">
+          <div class="rounded-2xl p-4 bg-[#050508]/75 border border-amber-400/30 hover:border-amber-400/60 transition">
+            <div class="w-11 h-11 rounded-full bg-amber-400/10 border border-amber-400/35 flex items-center justify-center text-amber-300 mx-auto mb-2">
+              <i class="fa-regular fa-calendar-check text-lg"></i>
+            </div>
+            <span class="text-xs text-slate-400 block">تاريخ الحفل</span>
+            <span class="text-xl sm:text-2xl font-black text-amber-200 tracking-wider block mt-0.5" dir="ltr">06 / 12 / 2026</span>
+            <span class="text-xs rose-gold-text font-semibold">الأحد • ديسمبر</span>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[#050508]/75 border border-amber-400/30 hover:border-amber-400/60 transition">
+            <div class="w-11 h-11 rounded-full bg-amber-400/10 border border-amber-400/35 flex items-center justify-center text-amber-300 mx-auto mb-2">
+              <i class="fa-regular fa-clock text-lg"></i>
+            </div>
+            <span class="text-xs text-slate-400 block">موعد الاستقبال</span>
+            <span class="text-xl sm:text-2xl font-black text-amber-200 tracking-wider block mt-0.5" dir="ltr">19:00</span>
+            <span class="text-xs rose-gold-text font-semibold">الساعة 7:00 مساءً</span>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer to Dec 6, 2026 19:00 -->
+        <div class="stagger-item my-6" style="transition-delay: 0.58s;">
+          <p class="text-xs text-amber-300/85 mb-3 tracking-widest font-semibold">العد التنازلي لبداية السهرة</p>
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5" dir="ltr">
+            <div class="rounded-2xl py-3 px-1 bg-[#050508]/80 border border-amber-400/30">
+              <div id="cd-days" class="text-2xl sm:text-3xl font-black gold-foil">00</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">يوم</div>
+            </div>
+            <div class="rounded-2xl py-3 px-1 bg-[#050508]/80 border border-amber-400/30">
+              <div id="cd-hours" class="text-2xl sm:text-3xl font-black gold-foil">00</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">ساعة</div>
+            </div>
+            <div class="rounded-2xl py-3 px-1 bg-[#050508]/80 border border-amber-400/30">
+              <div id="cd-mins" class="text-2xl sm:text-3xl font-black gold-foil">00</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">دقيقة</div>
+            </div>
+            <div class="rounded-2xl py-3 px-1 bg-[#050508]/80 border border-amber-400/30">
+              <div id="cd-secs" class="text-2xl sm:text-3xl font-black gold-foil">00</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">ثانية</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dress Code Banner -->
+        <div class="stagger-item my-6 rounded-2xl p-4 bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-rose-400/10 border border-amber-400/35 flex items-center justify-center gap-3.5" style="transition-delay: 0.64s;">
+          <div class="w-10 h-10 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-amber-200/80 block">كود اللباس (Dress Code)</span>
+            <span class="text-sm sm:text-base font-extrabold text-white">فخم وأنيق • Black &amp; Gold Chic</span>
+          </div>
+        </div>
+
+        <div class="gold-line my-6"></div>
+
+        <!-- ==================== 3. INTERACTIVE 3D BIRTHDAY CAKE & UPRIGHT 20 CANDLES ==================== -->
+        <div class="stagger-item my-6 rounded-2xl p-5 bg-[#050508]/85 border border-amber-400/30" style="transition-delay: 0.68s;">
+          <p class="text-xs text-amber-300 tracking-wider font-bold mb-1">لحظة الأمنية</p>
+          <h3 class="font-amiri text-xl sm:text-2xl text-white mb-1">تمنّ أمنية لـ وئام وأطفئ شموع الـ <span dir="ltr" class="font-bold text-amber-300">20</span></h3>
+          <p id="cake-hint" class="text-xs text-slate-400 mb-5">اضغط على الكعكة أو الشموع لإطفائها وإطلاق الألعاب النارية</p>
+
+          <!-- Interactive Cake Graphic with strict LTR for "20" -->
+          <div id="interactive-cake" role="button" tabindex="0" aria-label="أطفئ شموع عيد ميلاد وئام" class="relative w-52 mx-auto pt-8 pb-2 cursor-pointer select-none group">
+            <!-- Number 2 (Left) & 0 (Right) Gold Candles -->
+            <div class="flex justify-center items-end gap-4 mb-1 relative z-10" dir="ltr" style="direction: ltr; unicode-bidi: isolate;">
+              <!-- Candle 2 (Left) -->
+              <div class="relative flex flex-col items-center">
+                <div class="candle-flame mb-1" id="flame-1"></div>
+                <div class="smoke-wisp" id="smoke-1"></div>
+                <div class="w-8 h-11 rounded-lg bg-gradient-to-b from-[#fff3c4] via-[#d4af37] to-[#8a6213] border border-amber-200 flex items-center justify-center font-sans font-black text-[#050508] text-xl shadow-lg" style="transform: none;">
+                  2
+                </div>
+              </div>
+              <!-- Candle 0 (Right) -->
+              <div class="relative flex flex-col items-center">
+                <div class="candle-flame mb-1" id="flame-2"></div>
+                <div class="smoke-wisp" id="smoke-2"></div>
+                <div class="w-8 h-11 rounded-lg bg-gradient-to-b from-[#fff3c4] via-[#d4af37] to-[#8a6213] border border-amber-200 flex items-center justify-center font-sans font-black text-[#050508] text-xl shadow-lg" style="transform: none;">
+                  0
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Velvet & Gold Tier -->
+            <div class="w-32 h-11 mx-auto rounded-t-2xl bg-gradient-to-r from-[#0d0c1d] via-[#1b1838] to-[#0d0c1d] border-x border-t border-amber-400/60 relative overflow-hidden shadow-inner">
+              <div class="absolute top-0 inset-x-0 h-2.5 bg-gradient-to-r from-[#b8860b] via-[#f5d78e] to-[#b8860b] rounded-b-lg"></div>
+              <div class="text-[10px] font-royal-en text-amber-200/80 tracking-widest mt-4" dir="ltr">OUIAM</div>
+            </div>
+
+            <!-- Bottom Velvet & Gold Tier -->
+            <div class="w-44 h-14 mx-auto rounded-t-xl bg-gradient-to-r from-[#090814] via-[#16132e] to-[#090814] border-x border-t border-amber-400/70 relative flex items-center justify-center shadow-2xl">
+              <div class="absolute top-0 inset-x-0 h-3 bg-gradient-to-r from-[#d4af37] via-[#fff3c4] to-[#d4af37] rounded-b-xl"></div>
+              <span class="font-calligraphy text-amber-300 text-lg mt-2 flex items-center gap-1.5">
+                <span>وئام</span>
+                <span>✦</span>
+                <span class="font-sans font-bold text-base" dir="ltr">20</span>
+              </span>
+            </div>
+
+            <!-- Gold Cake Pedestal -->
+            <div class="w-52 h-3 mx-auto rounded-full bg-gradient-to-r from-[#8a6213] via-[#f5d78e] to-[#8a6213] shadow-[0_8px_20px_rgba(212,175,55,0.4)]"></div>
+          </div>
+
+          <button id="relight-btn" class="hidden mt-3 px-4 py-1.5 rounded-full border border-amber-400/40 text-amber-300 text-xs hover:bg-amber-400/10 transition">
+            إعادة إشعال الشموع ✨
+          </button>
+        </div>
+
+        <div class="gold-line my-6"></div>
+
+        <!-- ==================== 4. VENUE & LOCATION SUITE (COF) ==================== -->
+        <div class="stagger-item my-6 rounded-2xl p-5 bg-[#050508]/85 border border-amber-400/35" style="transition-delay: 0.72s;">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold mb-2">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>وجهة الاحتفال</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1">مقهى ومطعم COF</h3>
+          <p class="text-xs text-slate-400 mb-4">امسح رمز الاستجابة السريعة (QR) أو استخدم أزرار الوصول السريع</p>
+
+          <!-- Real Scannable QR Code -->
+          <div class="inline-block p-3 rounded-2xl bg-gradient-to-br from-[#f5d78e] via-[#fff3c4] to-[#d4af37] shadow-[0_0_30px_rgba(212,175,55,0.35)] mb-5">
+            <div id="qrcode" class="bg-white p-2 rounded-xl"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="https://maps.app.goo.gl/8Mqiued6nxJVssdk8?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn-royal-gold w-full sm:w-auto flex-1 py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <span>فتح الموقع على Google Maps</span>
+            </a>
+
+            <button id="copy-map-btn" class="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-[#0d0c1d] border border-amber-400/45 text-amber-200 font-bold text-sm hover:bg-amber-400/15 transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i>
+              <span>نسخ الرابط</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VIP GOLDEN ENTRY PASS GENERATOR & RSVP ==================== -->
+    <section class="royal-card rounded-[2rem] p-5 sm:p-8">
+      <div class="text-center mb-6">
+        <span class="text-xs font-royal-en tracking-[0.3em] rose-gold-text uppercase block mb-1" dir="ltr">VIP Entry Pass</span>
+        <h3 class="font-amiri text-2xl sm:text-3xl font-bold gold-foil">أصدر بطاقة دخولك الذهبية وسجّل تهنئتك</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">أدخل اسمك للحصول على تذكرة VIP خاصة بك وإضافة تهنئتك لحائط وئام</p>
+      </div>
+
+      <form id="vip-rsvp-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-amber-200/90 mb-1.5 font-bold">الاسم الكامل للضيف</label>
+            <input type="text" id="guest-name-input" required placeholder="مثال: سلمى بنعلي..." class="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-amber-200/90 mb-1.5 font-bold">تأكيد الحضور</label>
+            <select id="guest-status-input" class="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-amber-400/35 text-white focus:outline-none focus:border-amber-400 text-sm">
+              <option value="VIP Guest • حضور مؤكد">سأحضر بكل سرور ✨</option>
+              <option value="VIP +1 • ضيف مميز">سأحضر برفقة مرافق 🥂</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-amber-200/90 mb-1.5 font-bold">كلمة تهنئة لـ وئام في عامها العشرين</label>
+          <textarea id="guest-wish-input" rows="2" required placeholder="اكتب أمنية راقية للأميرة وئام..." class="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="btn-royal-gold w-full py-4 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
+          <i class="fa-solid fa-ticket"></i>
+          <span>إصدار تذكرة VIP الذهبية ونشر التهنئة</span>
+        </button>
+      </form>
+
+      <!-- Generated VIP Golden Ticket Preview -->
+      <div id="vip-pass-container" class="hidden mt-7 pt-6 border-t border-amber-400/25">
+        <p class="text-center text-xs text-amber-300 font-bold mb-3">✨ تذكرتك الخاصة جاهزة — احتفظ بلقطة شاشة عند الدخول</p>
+
+        <div class="relative rounded-2xl overflow-hidden border-2 border-amber-400/70 bg-gradient-to-br from-[#14112b] via-[#07070d] to-[#120f24] shadow-[0_20px_50px_rgba(212,175,55,0.28)] flex flex-col sm:flex-row">
+          <!-- Gold Strip -->
+          <div class="vip-holo-strip sm:w-12 py-2 sm:py-0 flex sm:flex-col items-center justify-center gap-2 text-[#050508] font-sans font-black text-xs tracking-widest" dir="ltr">
+            <span>VIP</span>
+            <span>✦</span>
+            <span>20</span>
+          </div>
+
+          <!-- Ticket Details -->
+          <div class="flex-1 p-5 text-right flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2 border-b border-amber-400/20 pb-3">
+              <div>
+                <span class="text-[10px] font-royal-en tracking-[0.25em] text-amber-300/80 uppercase block" dir="ltr">OUIAM'S 20TH BIRTHDAY PARTY</span>
+                <h4 id="pass-guest-name" class="text-xl sm:text-2xl font-black gold-foil mt-0.5">اسم الضيف</h4>
+              </div>
+              <span id="pass-code" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 font-mono text-xs text-amber-200" dir="ltr">#W20-884</span>
+            </div>
+              <span id="pass-code" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 font-mono text-xs text-amber-200">#W20-884</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-3 text-xs">
+              <div>
+                <span class="text-slate-400 block text-[10px]">التاريخ</span>
+                <span class="font-bold text-white" dir="ltr">06/12/2026</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[10px]">الساعة</span>
+                <span class="font-bold text-white" dir="ltr">19:00</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[10px]">المكان</span>
+                <span class="font-bold text-amber-300">COF</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-dashed border-amber-400/30">
+              <span id="pass-status" class="text-xs rose-gold-text font-bold">VIP Guest • حضور مؤكد</span>
+              <span class="text-[10px] text-slate-400">صالحة لشخص واحد • دعوة خاصة</span>
+            </div>
+          </div>
+
+          <!-- Ticket Mini QR -->
+          <div class="p-4 bg-[#050508]/80 border-t sm:border-t-0 sm:border-r border-dashed border-amber-400/35 flex flex-col items-center justify-center">
+            <div class="p-1.5 bg-white rounded-lg" id="vip-qrcode"></div>
+            <span class="text-[9px] text-amber-300/80 mt-1.5 font-mono">SCAN AT COF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. LIVE GOLDEN WISHES WALL ==================== -->
+    <section class="royal-card rounded-[2rem] p-5 sm:p-8">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h3 class="font-amiri text-2xl font-bold gold-foil">سجل التهاني</h3>
+          <p class="text-xs text-slate-400">أجمل الكلمات المهداة لـ وئام بمناسبة عامها الـ <span dir="ltr">20</span></p>
+        </div>
+        <span id="wishes-count" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs font-bold">2 تهنئات</span>
+      </div>
+        <span id="wishes-count" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs font-bold">3 تهنئات</span>
+      </div>
+
+      <div id="wishes-wall" class="space-y-3 max-h-80 overflow-y-auto pl-1">
+        <!-- Pre-populated luxury wishes -->
+        <div class="p-4 rounded-2xl bg-[#050508]/75 border border-amber-400/20">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-amber-200 text-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-crown text-amber-400 text-xs"></i> عائلة وئام
+            </span>
+            <span class="text-[10px] rose-gold-text font-semibold">VIP Host</span>
+          </div>
+          <p class="font-amiri text-base text-slate-200">كل عام وأنتِ أجمل أميرة يا وئام، عشرون عاماً من الفخر والسعادة والنجاح الدائم.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#050508]/75 border border-amber-400/20">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-amber-200 text-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-sparkles text-amber-400 text-xs"></i> صديقات العمر
+            </span>
+            <span class="text-[10px] rose-gold-text font-semibold">VIP Guest</span>
+          </div>
+          <p class="font-amiri text-base text-slate-200">مستعدون لأفخم سهرة في COF! عقبال مئة سنة من التألق والجمال يا أحلى وئام.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center pb-8 pt-2">
+      <p class="font-royal-en text-xs tracking-[0.35em] text-amber-300/60 uppercase" dir="ltr">OUIAM • 20TH BIRTHDAY EDITION • 2026</p>
+    </footer>
+  </main>
+
+  <!-- ==================== ADVANCED JAVASCRIPT ARCHITECTURE ==================== -->
+  <script>
+    (() => {
+      const MAPS_URL = "https://maps.app.goo.gl/8Mqiued6nxJVssdk8?g_st=ic";
+
+      /* ---------------------------------------------------------
+         MODULE 1: Procedural Web Audio API Royal Music Box & SFX
+      --------------------------------------------------------- */
+      class RoyalAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.isPlaying = false;
+          this.timer = null;
+          this.step = 0;
+          // Luxurious Celesta / Harp Waltz & Birthday Chime Melody (in Hz)
+          this.melody = [
+            392.00, 392.00, 440.00, 392.00, 523.25, 493.88, // Happy Birthday motif
+            392.00, 392.00, 440.00, 392.00, 587.33, 523.25,
+            392.00, 392.00, 783.99, 659.25, 523.25, 493.88, 440.00,
+            698.46, 698.46, 659.25, 523.25, 587.33, 523.25
+          ];
+        }
+
+        init() {
+          if (!this.ctx) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        }
+
+        playNote(freq, duration = 1.4, volume = 0.08, type = 'sine') {
+          try {
+            this.init();
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const harmonic = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Subtle octave shimmer for celesta effect
+            harmonic.type = 'triangle';
+            harmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const harmGain = this.ctx.createGain();
+            harmGain.gain.setValueAtTime(volume * 0.25, now);
+            harmGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.6);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            harmonic.connect(harmGain);
+            harmGain.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            harmonic.start(now);
+            osc.stop(now + duration + 0.05);
+            harmonic.stop(now + duration + 0.05);
+          } catch (e) {}
+        }
+
+        playRoyalFanfare() {
+          const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+          chord.forEach((f, i) => {
+            setTimeout(() => this.playNote(f, 1.8, 0.11, 'sine'), i * 95);
+          });
+        }
+
+        startMusicBox() {
+          if (this.isPlaying) return;
+          this.init();
+          this.isPlaying = true;
+          this.updateUI();
+          this.timer = setInterval(() => {
+            if (!this.isPlaying) return;
+            const freq = this.melody[this.step % this.melody.length];
+            this.playNote(freq, 1.35, 0.065, 'sine');
+            this.step++;
+          }, 520);
+        }
+
+        stopMusicBox() {
+          this.isPlaying = false;
+          clearInterval(this.timer);
+          this.updateUI();
+        }
+
+        toggle() {
+          if (this.isPlaying) this.stopMusicBox();
+          else this.startMusicBox();
+        }
+
+        updateUI() {
+          const eq = document.getElementById('eq-bars');
+          if (this.isPlaying) eq.classList.remove('eq-paused');
+          else eq.classList.add('eq-paused');
+        }
+      }
+
+      const audioEngine = new RoyalAudioEngine();
+
+      /* ---------------------------------------------------------
+         MODULE 2: HTML5 Canvas Luxury Stardust & Fireworks Engine
+      --------------------------------------------------------- */
+      const starCanvas = document.getElementById('stardust-canvas');
+      const starCtx = starCanvas.getContext('2d');
+      const fwCanvas = document.getElementById('fireworks-canvas');
+      const fwCtx = fwCanvas.getContext('2d');
+
+      function resizeCanvases() {
+        starCanvas.width = fwCanvas.width = window.innerWidth;
+        starCanvas.height = fwCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      // Ambient Champagne Stardust
+      const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 2.4 + 0.5,
+        vy: -(Math.random() * 0.4 + 0.12),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.7 + 0.2,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function renderStardust() {
+        starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        stars.forEach(s => {
+          s.y += s.vy;
+          s.x += s.vx;
+          s.phase += 0.03;
+          if (s.y < -10) {
+            s.y = starCanvas.height + 10;
+            s.x = Math.random() * starCanvas.width;
+          }
+          const a = Math.max(0.1, s.alpha + Math.sin(s.phase) * 0.25);
+          const g = starCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.2);
+          g.addColorStop(0, `rgba(255, 246, 214, ${a})`);
+          g.addColorStop(0.5, `rgba(212, 175, 55, ${a * 0.65})`);
+          g.addColorStop(1, 'rgba(212, 175, 55, 0)');
+          starCtx.fillStyle = g;
+          starCtx.beginPath();
+          starCtx.arc(s.x, s.y, s.r * 2.2, 0, Math.PI * 2);
+          starCtx.fill();
+        });
+        requestAnimationFrame(renderStardust);
+      }
+      renderStardust();
+
+      // Fireworks & Golden Sparkles Engine
+      let sparks = [];
+      const luxuryColors = ['#f5d78e', '#d4af37', '#fff6d6', '#e0a99a', '#ffffff', '#c98a7b'];
+
+      function createFireworkBurst(x, y, count = 85) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = Math.random() * 6.5 + 2;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            color: luxuryColors[Math.floor(Math.random() * luxuryColors.length)],
+            size: Math.random() * 2.8 + 1.2,
+            alpha: 1,
+            decay: Math.random() * 0.018 + 0.012,
+            gravity: 0.08
+          });
+        }
+      }
+
+      function launchMultiFireworks() {
+        const w = fwCanvas.width;
+        const h = fwCanvas.height;
+        createFireworkBurst(w * 0.28, h * 0.32, 75);
+        setTimeout(() => createFireworkBurst(w * 0.72, h * 0.28, 75), 220);
+        setTimeout(() => createFireworkBurst(w * 0.5, h * 0.22, 95), 450);
+      }
+
+      // Interactive pointer trail sparkles
+      window.addEventListener('pointermove', (e) => {
+        if (Math.random() > 0.45) return;
+        sparks.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 1.6,
+          vy: (Math.random() - 0.5) * 1.6 - 0.5,
+          color: luxuryColors[Math.floor(Math.random() * luxuryColors.length)],
+          size: Math.random() * 2.2 + 0.8,
+          alpha: 0.9,
+          decay: 0.035,
+          gravity: 0.02
+        });
+      });
+
+      function renderFireworks() {
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.vx *= 0.97;
+          p.vy = p.vy * 0.97 + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          fwCtx.save();
+          fwCtx.globalAlpha = p.alpha;
+          fwCtx.fillStyle = p.color;
+          fwCtx.shadowBlur = 8;
+          fwCtx.shadowColor = p.color;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fill();
+          fwCtx.restore();
+        }
+        requestAnimationFrame(renderFireworks);
+      }
+      renderFireworks();
+
+      /* ---------------------------------------------------------
+         MODULE 3: Toast Feedback Helper
+      --------------------------------------------------------- */
+      function showToast(msg) {
+        const toast = document.getElementById('luxury-toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      /* ---------------------------------------------------------
+         MODULE 4: Envelope Wax Seal Opening & Music Toggle
+      --------------------------------------------------------- */
+      const envelope = document.getElementById('velvet-envelope');
+      const envelopeStage = document.getElementById('envelope-stage');
+      const staggerItems = document.querySelectorAll('.stagger-item');
+
+      function openRoyalEnvelope() {
+        if (envelope.classList.contains('opening')) return;
+        envelope.classList.add('opening');
+        audioEngine.playRoyalFanfare();
+        launchMultiFireworks();
+
+        setTimeout(() => {
+          envelopeStage.classList.add('dismissed');
+          staggerItems.forEach(el => el.classList.add('visible'));
+          audioEngine.startMusicBox();
+        }, 700);
+      }
+
+      envelope.addEventListener('click', openRoyalEnvelope);
+      envelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openRoyalEnvelope();
+        }
+      });
+
+      document.getElementById('music-toggle-btn').addEventListener('click', () => {
+        audioEngine.toggle();
+      });
+
+      document.getElementById('sky-fireworks-btn').addEventListener('click', () => {
+        audioEngine.playRoyalFanfare();
+        launchMultiFireworks();
+      });
+
+      /* ---------------------------------------------------------
+         MODULE 5: 3D Parallax Card Tilt
+      --------------------------------------------------------- */
+      const tiltCard = document.getElementById('royal-tilt-card');
+      tiltCard.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = tiltCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        tiltCard.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+        tiltCard.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+        const rotY = ((x / rect.width) - 0.5) * 7;
+        const rotX = ((y / rect.height) - 0.5) * -7;
+        tiltCard.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+      });
+
+      /* ---------------------------------------------------------
+         MODULE 6: Interactive 3D Cake & Blowable Sparkler Candles
+      --------------------------------------------------------- */
+      const cakeEl = document.getElementById('interactive-cake');
+      const flame1 = document.getElementById('flame-1');
+      const flame2 = document.getElementById('flame-2');
+      const smoke1 = document.getElementById('smoke-1');
+      const smoke2 = document.getElementById('smoke-2');
+      const relightBtn = document.getElementById('relight-btn');
+      const cakeHint = document.getElementById('cake-hint');
+      let candlesLit = true;
+
+      function blowCandles() {
+        if (!candlesLit) return;
+        candlesLit = false;
+        flame1.classList.add('extinguished');
+        flame2.classList.add('extinguished');
+        smoke1.classList.add('rising');
+        smoke2.classList.add('rising');
+        cakeHint.textContent = "✨ تحققت الأمنية! كل عام وأنتِ بألف خير يا وئام ✨";
+        relightBtn.classList.remove('hidden');
+        audioEngine.playRoyalFanfare();
+        launchMultiFireworks();
+        showToast("تم إطفاء الشموع وتحقيق الأمنية لـ وئام 🎂✨");
+      }
+
+      cakeEl.addEventListener('click', blowCandles);
+      cakeEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          blowCandles();
+        }
+      });
+
+      relightBtn.addEventListener('click', () => {
+        candlesLit = true;
+        flame1.classList.remove('extinguished');
+        flame2.classList.remove('extinguished');
+        smoke1.classList.remove('rising');
+        smoke2.classList.remove('rising');
+        cakeHint.textContent = "اضغط على الكعكة أو الشموع لإطفائها وإطلاق الألعاب النارية";
+        relightBtn.classList.add('hidden');
+        audioEngine.playNote(880, 0.8, 0.08);
+      });
+
+      /* ---------------------------------------------------------
+         MODULE 7: Live Countdown to December 6, 2026 at 19:00
+      --------------------------------------------------------- */
+      function updateCountdown() {
+        const now = new Date();
+        let target = new Date(2026, 11, 6, 19, 0, 0); // Dec 6, 2026 19:00:00
+        if (now.getTime() - target.getTime() > 12 * 3600 * 1000) {
+          target = new Date(now.getFullYear() + 1, 11, 6, 19, 0, 0);
+        }
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ---------------------------------------------------------
+         MODULE 8: QR Code & Copy Maps Link (execCommand fallback)
+      --------------------------------------------------------- */
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(document.getElementById('qrcode'), {
+          text: MAPS_URL,
+          width: 136,
+          height: 136,
+          colorDark: "#050508",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+
+      document.getElementById('copy-map-btn').addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = MAPS_URL;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        audioEngine.playNote(1046.5, 0.6, 0.08);
+        showToast("تم نسخ رابط موقع مقهى ومطعم COF بنجاح 📍");
+      });
+
+      /* ---------------------------------------------------------
+         MODULE 9: VIP Golden Entry Pass Generator & Live Wishes Wall
+      --------------------------------------------------------- */
+      const vipForm = document.getElementById('vip-rsvp-form');
+      const vipPassContainer = document.getElementById('vip-pass-container');
+      const wishesWall = document.getElementById('wishes-wall');
+      const wishesCountEl = document.getElementById('wishes-count');
+      let wishesCount = 2;
+
+      vipForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guest-name-input').value.trim();
+        const status = document.getElementById('guest-status-input').value;
+        const wish = document.getElementById('guest-wish-input').value.trim();
+        if (!name || !wish) return;
+
+        // Populate VIP Ticket
+        const randomCode = `#W20-${Math.floor(100 + Math.random() * 900)}`;
+        document.getElementById('pass-guest-name').textContent = name;
+        document.getElementById('pass-status').textContent = status;
+        document.getElementById('pass-code').textContent = randomCode;
+
+        const vipQrBox = document.getElementById('vip-qrcode');
+        vipQrBox.innerHTML = '';
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(vipQrBox, {
+            text: `${MAPS_URL} | VIP:${name} (${randomCode})`,
+            width: 76,
+            height: 76,
+            colorDark: "#050508",
+            colorLight: "#ffffff"
+          });
+        }
+
+        vipPassContainer.classList.remove('hidden');
+        vipPassContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Add Wish to Live Wall
+        const wishCard = document.createElement('div');
+        wishCard.className = "p-4 rounded-2xl bg-amber-400/10 border border-amber-400/45 transition-all";
+        wishCard.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-amber-200 text-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-crown text-amber-400 text-xs"></i> ${escapeHtml(name)}
+            </span>
+            <span class="text-[10px] rose-gold-text font-semibold">${escapeHtml(status)}</span>
+          </div>
+          <p class="font-amiri text-base text-white">${escapeHtml(wish)}</p>
+        `;
+        wishesWall.prepend(wishCard);
+        wishesCount++;
+        wishesCountEl.textContent = `${wishesCount} تهنئات`;
+
+        // Celebrate
+        audioEngine.playRoyalFanfare();
+        launchMultiFireworks();
+        showToast(`تم إصدار بطاقة VIP الذهبية باسم ${name} 👑`);
+        document.getElementById('guest-wish-input').value = '';
+      });
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+    })();
+  </script>
+</body>
+</html>
